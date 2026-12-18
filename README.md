@@ -1,4 +1,4 @@
-# dbrx_study_pack
+# dbrx_generic_study_toolkit
 
 Four independent prompts that turn a Databricks Academy course folder into a study pack and a live quiz. Run them in order, or run only the ones you need.
 

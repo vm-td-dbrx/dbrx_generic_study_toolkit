@@ -15,7 +15,7 @@ Produces two Excel workbooks for one course, in the Wayground import format: a P
 | `COURSE_ROOT` | Workspace folder with the course notebooks | `/Workspace/Users/<user>/<course>/` |
 | `PREREQ_SOURCE` | Where the prerequisites are listed | `<COURSE_ROOT>/AGENDA` |
 | `DOCS_BASE_URL` | Official documentation site for the Pre-Assessment sources | `https://docs.databricks.com/aws/en/` |
-| `REPO_ROOT` | This Git folder | `/Workspace/Users/<user>/dbrx_study_pack` |
+| `REPO_ROOT` | This Git folder | `/Workspace/Users/<user>/dbrx_generic_study_toolkit` |
 | `WAYGROUND_TEMPLATE` | Wayground import template (read only) | `<REPO_ROOT>/Wayground Assessment Template.xlsx` |
 | `STUDY_PACK_DIR` | Parent folder for everything generated for the course | `<COURSE_ROOT>/Study Pack/` |
 | `COURSE_FILES_DIR` | Where the workbooks are saved | `<STUDY_PACK_DIR>/<COURSE_CODE>_course_files/` |

@@ -27,7 +27,7 @@ Takes the Pre and Post workbooks made by Prompt 2 and a run-parameters file (gen
 |---|---|---|
 | `COURSE_CODE` | Uppercase code used in the workbook names and in every table row | `SMMV` |
 | `COURSE_TITLE` | Course title shown in the app | `<Course Title>` |
-| `REPO_ROOT` | This Git folder | `/Workspace/Users/<user>/dbrx_study_pack` |
+| `REPO_ROOT` | This Git folder | `/Workspace/Users/<user>/dbrx_generic_study_toolkit` |
 | `APP_TEMPLATE` | The quiz template folder (read only, never edited) | `<REPO_ROOT>/generic-quiz-app/` |
 | `STUDY_PACK_DIR` | Parent folder for everything generated for the course | `<COURSE_ROOT>/Study Pack/` |
 | `INPUT_DIR` | Folder holding the two workbooks from Prompt 2 and the parameters file | `<STUDY_PACK_DIR>/<COURSE_CODE>_course_files/` |

@@ -5,7 +5,7 @@ Usage in a Databricks notebook:
     import quiz_params as qp
     p = qp.build_parameters("<REPO_ROOT>/generic-quiz-app/quiz_parameters.template.json",
                             COURSE_CODE="SMMV", COURSE_TITLE="...", STUDY_PACK_DIR="/Workspace/.../Study Pack/",
-                            QUIZ_CATALOG="...", WAREHOUSE_ID="...", HOST_EMAILS="a@b.com", REPO_ROOT="/Workspace/.../dbrx_study_pack")
+                            QUIZ_CATALOG="...", WAREHOUSE_ID="...", HOST_EMAILS="a@b.com", REPO_ROOT="/Workspace/.../dbrx_generic_study_toolkit")
     # writes <INPUT_DIR>/<COURSE_CODE>_quiz_parameters.json and returns the filled parameters
     print(qp.check_inputs(p))        # validates both workbooks with load_questions.read_bank
     text = qp.render(open(".../app.yaml.template").read(), p)   # replaces every {{TOKEN}}
