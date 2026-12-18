@@ -1,0 +1,576 @@
+{
+  "datasets": [
+    {
+      "name": "live_question",
+      "displayName": "Live question",
+      "queryLines": [
+        "SELECT concat('Question ', CAST(current_question_no AS STRING), ' of ', CAST(num_questions AS STRING), ': ', current_question_text) AS question FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_live_question WHERE course_code = '{{COURSE_CODE}}'"
+      ]
+    },
+    {
+      "name": "live_grid",
+      "displayName": "Live answers by option",
+      "queryLines": [
+        "WITH q AS (SELECT * FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_live_question WHERE course_code = '{{COURSE_CODE}}'), ",
+        "a AS (SELECT r.participant, r.selected_option, ROW_NUMBER() OVER (PARTITION BY r.selected_option ORDER BY r.answered_at, r.participant) AS rn FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_responses r JOIN q ON r.session_id = q.session_id AND r.question_no = q.current_question_no) ",
+        "SELECT 0 AS row_no, concat('A. ', current_option_1, '  (', CAST((SELECT COUNT(*) FROM a WHERE selected_option = 1) AS STRING), ')') AS option_a, concat('B. ', current_option_2, '  (', CAST((SELECT COUNT(*) FROM a WHERE selected_option = 2) AS STRING), ')') AS option_b, concat('C. ', current_option_3, '  (', CAST((SELECT COUNT(*) FROM a WHERE selected_option = 3) AS STRING), ')') AS option_c, concat('D. ', current_option_4, '  (', CAST((SELECT COUNT(*) FROM a WHERE selected_option = 4) AS STRING), ')') AS option_d FROM q ",
+        "UNION ALL SELECT rn, COALESCE(MAX(CASE WHEN selected_option = 1 THEN participant END), ''), COALESCE(MAX(CASE WHEN selected_option = 2 THEN participant END), ''), COALESCE(MAX(CASE WHEN selected_option = 3 THEN participant END), ''), COALESCE(MAX(CASE WHEN selected_option = 4 THEN participant END), '') FROM a GROUP BY rn ORDER BY row_no"
+      ]
+    },
+    {
+      "name": "live_answer",
+      "displayName": "Live correct answer",
+      "queryLines": [
+        "WITH q AS (SELECT * FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_live_question WHERE course_code = '{{COURSE_CODE}}') ",
+        "SELECT 'Hide' AS answer_view, 'Hidden. Set the Correct answer filter to Show to reveal it.' AS correct_answer FROM q ",
+        "UNION ALL SELECT 'Show', concat(element_at(array('A', 'B', 'C', 'D'), current_correct_option), '. ', element_at(array(current_option_1, current_option_2, current_option_3, current_option_4), current_correct_option)) FROM q"
+      ]
+    },
+    {
+      "name": "lb_pre",
+      "displayName": "Top 10 Pre",
+      "queryLines": [
+        "SELECT RANK() OVER (ORDER BY score DESC) AS rank_no, participant, score, correct_count, accuracy_pct, avg_response_s FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY participant ORDER BY score DESC) AS rn FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_attempts WHERE course_code = '{{COURSE_CODE}}' AND assessment = 'pre') WHERE rn = 1 ORDER BY score DESC LIMIT 10"
+      ]
+    },
+    {
+      "name": "lb_post",
+      "displayName": "Top 10 Post",
+      "queryLines": [
+        "SELECT RANK() OVER (ORDER BY score DESC) AS rank_no, participant, score, correct_count, accuracy_pct, avg_response_s FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY participant ORDER BY score DESC) AS rn FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_attempts WHERE course_code = '{{COURSE_CODE}}' AND assessment = 'post') WHERE rn = 1 ORDER BY score DESC LIMIT 10"
+      ]
+    },
+    {
+      "name": "top_overall",
+      "displayName": "Top 5 overall",
+      "queryLines": [
+        "SELECT participant, total_score FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_participants WHERE course_code = '{{COURSE_CODE}}' ORDER BY total_score DESC LIMIT 5"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "leaderboard",
+      "displayName": "Leaderboard",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "lb_title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Leaderboard\n",
+                "Top 10 for the Pre-Assessment and the Post-Assessment, and the top 5 overall (points reward correct and fast answers). Press Refresh to update."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "lb_pre_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "lb_pre",
+                  "fields": [
+                    {
+                      "name": "rank_no",
+                      "expression": "`rank_no`"
+                    },
+                    {
+                      "name": "participant",
+                      "expression": "`participant`"
+                    },
+                    {
+                      "name": "score",
+                      "expression": "`score`"
+                    },
+                    {
+                      "name": "correct_count",
+                      "expression": "`correct_count`"
+                    },
+                    {
+                      "name": "accuracy_pct",
+                      "expression": "`accuracy_pct`"
+                    },
+                    {
+                      "name": "avg_response_s",
+                      "expression": "`avg_response_s`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Top 10: Pre-Assessment",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rank_no",
+                    "displayName": "Rank"
+                  },
+                  {
+                    "fieldName": "participant",
+                    "displayName": "Participant"
+                  },
+                  {
+                    "fieldName": "score",
+                    "displayName": "Points"
+                  },
+                  {
+                    "fieldName": "correct_count",
+                    "displayName": "Correct"
+                  },
+                  {
+                    "fieldName": "accuracy_pct",
+                    "displayName": "Accuracy %"
+                  },
+                  {
+                    "fieldName": "avg_response_s",
+                    "displayName": "Avg seconds"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "rowsPerPage": 10,
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "lb_post_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "lb_post",
+                  "fields": [
+                    {
+                      "name": "rank_no",
+                      "expression": "`rank_no`"
+                    },
+                    {
+                      "name": "participant",
+                      "expression": "`participant`"
+                    },
+                    {
+                      "name": "score",
+                      "expression": "`score`"
+                    },
+                    {
+                      "name": "correct_count",
+                      "expression": "`correct_count`"
+                    },
+                    {
+                      "name": "accuracy_pct",
+                      "expression": "`accuracy_pct`"
+                    },
+                    {
+                      "name": "avg_response_s",
+                      "expression": "`avg_response_s`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Top 10: Post-Assessment",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rank_no",
+                    "displayName": "Rank"
+                  },
+                  {
+                    "fieldName": "participant",
+                    "displayName": "Participant"
+                  },
+                  {
+                    "fieldName": "score",
+                    "displayName": "Points"
+                  },
+                  {
+                    "fieldName": "correct_count",
+                    "displayName": "Correct"
+                  },
+                  {
+                    "fieldName": "accuracy_pct",
+                    "displayName": "Accuracy %"
+                  },
+                  {
+                    "fieldName": "avg_response_s",
+                    "displayName": "Avg seconds"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "rowsPerPage": 10,
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "lb_top5",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "top_overall",
+                  "fields": [
+                    {
+                      "name": "participant",
+                      "expression": "`participant`"
+                    },
+                    {
+                      "name": "total_score",
+                      "expression": "SUM(`total_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "title": "Top 5 overall (Pre + Post points)",
+                "showTitle": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "participant",
+                  "displayName": "Participant",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "total_score"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "total_score",
+                  "displayName": "Total points",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "live",
+      "displayName": "Live quiz pulse",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "lv_title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Live question\n",
+                "The question on screen now, its four options and who picked each one (number in brackets). Press Refresh to update."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "lv_question",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "live_question",
+                  "fields": [
+                    {
+                      "name": "question",
+                      "expression": "`question`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Question being answered now",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "question",
+                    "displayName": "Question"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "lv_grid",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "live_grid",
+                  "fields": [
+                    {
+                      "name": "option_a",
+                      "expression": "`option_a`"
+                    },
+                    {
+                      "name": "option_b",
+                      "expression": "`option_b`"
+                    },
+                    {
+                      "name": "option_c",
+                      "expression": "`option_c`"
+                    },
+                    {
+                      "name": "option_d",
+                      "expression": "`option_d`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Options (first row) and the participants who picked each one",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "option_a",
+                    "displayName": "Option A"
+                  },
+                  {
+                    "fieldName": "option_b",
+                    "displayName": "Option B"
+                  },
+                  {
+                    "fieldName": "option_c",
+                    "displayName": "Option C"
+                  },
+                  {
+                    "fieldName": "option_d",
+                    "displayName": "Option D"
+                  }
+                ]
+              },
+              "rowsPerPage": 25,
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "lv_answer_toggle",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "live_answer",
+                  "fields": [
+                    {
+                      "name": "answer_view",
+                      "expression": "`answer_view`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "frame": {
+                "showTitle": true,
+                "title": "Correct answer: Show or Hide"
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "answer_view",
+                    "queryName": "main"
+                  }
+                ]
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Hide"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "lv_answer",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "live_answer",
+                  "fields": [
+                    {
+                      "name": "correct_answer",
+                      "expression": "`correct_answer`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "Correct answer",
+                "showTitle": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "correct_answer",
+                    "displayName": "Correct answer"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 14,
+            "width": 9,
+            "height": 3
+          }
+        }
+      ]
+    }
+  ]
+}

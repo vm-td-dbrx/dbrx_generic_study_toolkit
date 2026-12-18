@@ -1,28 +1,26 @@
-# Course deliverables templates – v1
+# dbrx_study_pack
 
-Template version: v1 (saved 2026-12-11 from the tested, deployed app `get-started-genai-quiz`, course "Get Started with Databricks for Generative AI").
-Used by: Master_Prompt_Course_Deliverables.md, Part 4 (quiz app) and Notebook 4, Section 4 (final results report).
+Four independent prompts that turn a Databricks Academy course folder into a study pack and a live quiz. Run them in order, or run only the ones you need.
 
-## Contents
-| File | Use | Course-specific values |
-|---|---|---|
-| quiz_app/app.py | Quiz app (Flask, host and participant pages inline). Copy unchanged. | none (reads app.yaml env vars) |
-| quiz_app/requirements.txt | Python dependencies. Copy unchanged. | none |
-| quiz_app/app.yaml.template | Copy to `app.yaml` and replace the placeholders. | {{COURSE_TITLE}}, {{PRE_BANK_FOLDER}}, {{POST_BANK_FOLDER}}, {{HOST_EMAILS}} |
-| cleanup/report_functions.py | Notebook 4 cell "Results export and report functions" (Excel export + charted HTML report + anonymized copy + validation). Paste as one cell after "Connect and inventory". | none (uses the notebook's config globals) |
+| Prompt | What it does | Output |
+| --- | --- | --- |
+| `Prompt_1_Course_Infographic_and_Summary.md` | Reads the course and builds an icon-first infographic and a summary page. Documentation links are hyperlinks in the page (no QR codes). | `<CODE>_Course_Infographic.png`, `<CODE>_Course_Summary.html` |
+| `Prompt_2_Pre_Post_Assessments.md` | Writes 20 Pre (prerequisites) and 20 Post (course content) questions in the Wayground template (`Wayground Assessment Template.xlsx`, repo root), Excel only. | `<CODE>_Pre_Assessment.xlsx`, `<CODE>_Post_Assessment.xlsx` |
+| `Prompt_3_Quiz_App_and_Dashboard.md` | Course agnostic. Takes the two workbooks, creates the quiz schema and tables, loads the questions, generates and deploys the live quiz app, and creates a host-only dashboard (Leaderboard, Live quiz pulse). | UC tables, `<CODE>_quiz_app/`, app `<code>-quiz`, dashboard `<CODE> Quiz Results` |
+| `Prompt_4_Cleanup.md` | Course agnostic. Shows an inventory, asks for confirmation, then removes the app, dashboard, a course's rows and optionally the schema. | Nothing left behind, as confirmed |
 
-## Placeholders
-- {{COURSE_TITLE}}: COURSE_TITLE detected in Section 0A
-- {{PRE_BANK_FOLDER}} / {{POST_BANK_FOLDER}}: workspace paths without the /Workspace prefix
-- {{HOST_EMAILS}}: comma-separated instructor emails (blank lets anyone host)
+## Folders
 
-## Checks to run after copying (about 30 s)
-1. No `{{` left in app.yaml.
-2. Local test: import app.py with the env vars set, render `/` and `/host`, parse both pages' JavaScript, load both bank folders, run a simulated session (join, answer, reveal).
-3. After deploy: app RUNNING, log line "Lakebase schema quiz is ready", tables quiz.quiz_sessions / quiz_attempts / quiz_responses exist.
+* `Wayground Assessment Template.xlsx`: the Wayground import template, used by Prompt 2. Read only.
+* `generic-quiz-app/`: the template folder for Prompt 3 (see its `README.md`): app, bundle and table templates, table DDL, loader, dashboard template. Read only.
+* `archive/`: the earlier single master prompts (`Master_Prompt.md` v2.4, `Master_Prompt_v3.md` v3.2). Kept for history; the four prompts replace them.
 
-## Known v1 limitations (documented in Part 4)
-Participants are matched by the name they type (sign-in email is not stored); no host Pre vs Post panel; unanswered questions get no response row; no early reveal when everyone has answered; live state is in memory on a single app instance.
+Course files go to `<COURSE_ROOT>/Study Pack/<CODE>_course_files/`, next to `<CODE>_quiz_app/` and the dashboard.
 
-## Versioning
-Never edit v1 in place. Save an improved app as v2/ and update TEMPLATES_FOLDER in the master prompt. Record which version each course used in its delivery report.
+## Who can see what
+
+Participants use only the app page `/`. The host page, the host API and the dashboard are for the emails in `HOST_EMAILS` only. Participants get no results page.
+
+## Known limit
+
+Creating a Databricks App can be refused for an agent session (`Invalid delegation claim present in Ctx`). Prompt 3 then hands you the `databricks bundle` commands to run yourself.

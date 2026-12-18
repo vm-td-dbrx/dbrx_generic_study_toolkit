@@ -1,0 +1,36 @@
+command:
+  - gunicorn
+  - app:app
+  - --workers
+  - "1"
+  - --threads
+  - "16"
+  - --bind
+  - 0.0.0.0:8000
+  - --timeout
+  - "120"
+# Generic template v2 (do not edit). The course run copies this to <course>_quiz_app/app.yaml
+# and replaces every double-brace token.
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: COURSE_TITLE
+    value: "{{COURSE_TITLE}}"
+  - name: COURSE_CODE
+    value: "{{COURSE_CODE}}"
+  - name: QUESTIONS_TABLE
+    value: "{{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_questions"
+  - name: SESSIONS_TABLE
+    value: "{{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_sessions"
+  - name: ATTEMPTS_TABLE
+    value: "{{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_attempts"
+  - name: RESPONSES_TABLE
+    value: "{{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_responses"
+  - name: HOST_EMAILS
+    value: "{{HOST_EMAILS}}"
+  - name: TIMER_OPTIONS
+    value: "{{TIMER_OPTIONS}}"
+  - name: DEFAULT_TIMER
+    value: "{{DEFAULT_TIMER}}"
+  - name: DEFAULT_QUESTIONS
+    value: "{{QUESTIONS_PER_BANK}}"

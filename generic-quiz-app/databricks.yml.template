@@ -1,0 +1,43 @@
+# Generic template v2 (do not edit). The course run copies this to <course>_quiz_app/databricks.yml,
+# replaces every double-brace token, then runs: bundle validate, bundle deploy, bundle run quiz_app.
+bundle:
+  name: {{APP_NAME}}
+
+resources:
+  apps:
+    quiz_app:
+      name: {{APP_NAME}}
+      description: "{{COURSE_TITLE}} live Pre/Post quiz"
+      source_code_path: .
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: {{WAREHOUSE_ID}}
+            permission: CAN_USE
+        - name: questions-table
+          uc_securable:
+            securable_type: TABLE
+            securable_full_name: {{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_questions
+            permission: SELECT
+        - name: sessions-table
+          uc_securable:
+            securable_type: TABLE
+            securable_full_name: {{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_sessions
+            permission: MODIFY
+        - name: attempts-table
+          uc_securable:
+            securable_type: TABLE
+            securable_full_name: {{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_attempts
+            permission: MODIFY
+        - name: responses-table
+          uc_securable:
+            securable_type: TABLE
+            securable_full_name: {{QUIZ_CATALOG}}.{{QUIZ_SCHEMA}}.quiz_responses
+            permission: MODIFY
+
+targets:
+  course:
+    # No development mode, so the app keeps exactly the name given in bundle.name.
+    default: true
+    workspace:
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
