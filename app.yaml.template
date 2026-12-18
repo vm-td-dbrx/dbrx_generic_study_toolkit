@@ -1,0 +1,22 @@
+command:
+  - gunicorn
+  - app:app
+  - --workers
+  - "1"
+  - --threads
+  - "16"
+  - --bind
+  - 0.0.0.0:8000
+  - --timeout
+  - "120"
+env:
+  - name: LAKEBASE_ENDPOINT
+    valueFrom: postgres
+  - name: COURSE_TITLE
+    value: "{{COURSE_TITLE}}"
+  - name: PRE_BANK_FOLDER
+    value: "{{PRE_BANK_FOLDER}}"
+  - name: POST_BANK_FOLDER
+    value: "{{POST_BANK_FOLDER}}"
+  - name: HOST_EMAILS
+    value: "{{HOST_EMAILS}}"
