@@ -8,6 +8,8 @@ Removes what Prompt 3 created for a course, and optionally the shared schema. No
 
 ## 0. RUN PARAMETERS
 
+If `<COURSE_CODE>_quiz_parameters.json` (written by Prompt 3, in `<STUDY_PACK_DIR>/<COURSE_CODE>_course_files/`) exists, read it first: `APP_NAME`, `QUIZ_CATALOG`, `QUIZ_SCHEMA`, `WAREHOUSE_ID`, `STUDY_PACK_DIR`, `APP_DIR`, `DASHBOARD_NAME` and the recorded `dashboard_id` and `app_url` fill the table below, and you ask only about what is missing. That file is an input of the course and is never deleted by this prompt.
+
 | Parameter | Description | Default |
 |---|---|---|
 | `COURSE_CODE` | The course whose objects are removed | required |
@@ -31,7 +33,7 @@ Results are the participants' data: keep them unless the user says otherwise.
 1. **Inventory first, confirm second, delete third.** Run Step 1 and show the result. Ask the user to confirm the exact list. Delete nothing before an explicit yes.
 2. **Course scope.** Row deletes always filter on `course_code = '<COURSE_CODE>'` (validated as 2 to 10 uppercase letters or digits). Never delete rows of another course.
 3. **The schema is shared.** `DROP_SCHEMA` is allowed only when, after this course's rows are removed, no table in the schema holds a row, and the user confirms by naming the schema. Otherwise skip it and list the other courses found.
-4. **Never touch** `generic-quiz-app/`, the prompt files, the course notebooks, `{COURSE_CODE}_course_files/` (the workbooks, infographic and summary) or anything outside the objects listed in the inventory.
+4. **Never touch** `generic-quiz-app/`, the prompt files, the course notebooks, `{COURSE_CODE}_course_files/` (the workbooks, parameters file, infographic and summary) or anything outside the objects listed in the inventory.
 5. **Honesty.** Report what was deleted, what failed and what was skipped. Confirm each deletion by looking again afterwards. If a call fails with `Invalid delegation claim present in Ctx`, the agent session may not do it: give the user the exact command to run themselves and mark the item **not done**.
 
 ---

@@ -1,0 +1,69 @@
+{
+  "_about": "Prompt 3 run parameters (generic template v2.2). Prompt 3 copies this file to <INPUT_DIR>/<COURSE_CODE>_quiz_parameters.json, fills it in, and uses it for the whole run. Prompt 4 reads the same file. Edit the copy, never this template.",
+  "_required": [
+    "COURSE_CODE",
+    "COURSE_TITLE",
+    "STUDY_PACK_DIR",
+    "QUIZ_CATALOG",
+    "WAREHOUSE_ID",
+    "HOST_EMAILS"
+  ],
+  "parameters": {
+    "COURSE_CODE": "",
+    "COURSE_TITLE": "",
+    "STUDY_PACK_DIR": "",
+    "INPUT_DIR": "",
+    "PRE_WORKBOOK": "",
+    "POST_WORKBOOK": "",
+    "REPO_ROOT": "",
+    "QUIZ_CATALOG": "",
+    "QUIZ_SCHEMA": "quiz_app",
+    "WAREHOUSE_ID": "",
+    "HOST_EMAILS": [],
+    "APP_NAME": "",
+    "APP_DIR": "",
+    "DASHBOARD_NAME": "",
+    "QUESTIONS_PER_BANK": 20,
+    "DEFAULT_TIMER": 45,
+    "TIMER_OPTIONS": [
+      30,
+      45,
+      60
+    ],
+    "LOCAL_TMP": "/tmp/course_out/"
+  },
+  "parameter_help": {
+    "COURSE_CODE": "Uppercase code, 2 to 10 letters or digits; the prefix of the workbook names and the course_code of every table row. Required.",
+    "COURSE_TITLE": "Course title shown in the app. Required.",
+    "STUDY_PACK_DIR": "Folder that holds the course material, the app folder and the dashboard. Required.",
+    "INPUT_DIR": "Folder with the two workbooks and this file. Default: <STUDY_PACK_DIR>/<COURSE_CODE>_course_files/",
+    "PRE_WORKBOOK": "Default: <COURSE_CODE>_Pre_Assessment.xlsx (made by Prompt 2)",
+    "POST_WORKBOOK": "Default: <COURSE_CODE>_Post_Assessment.xlsx (made by Prompt 2)",
+    "REPO_ROOT": "This Git folder. The template folder is <REPO_ROOT>/generic-quiz-app/",
+    "QUIZ_CATALOG": "Unity Catalog catalog for the quiz tables. Required.",
+    "QUIZ_SCHEMA": "Schema shared by all courses. Default: quiz_app",
+    "WAREHOUSE_ID": "SQL warehouse used by the app and the dashboard. Required.",
+    "HOST_EMAILS": "Instructor emails allowed to host and to see the dashboard. Required, never empty.",
+    "APP_NAME": "Databricks App name. Default: <course_code lowercase>-quiz",
+    "APP_DIR": "Generated app folder. Default: <STUDY_PACK_DIR>/<COURSE_CODE>_quiz_app/",
+    "DASHBOARD_NAME": "Default: <COURSE_CODE> Quiz Results",
+    "QUESTIONS_PER_BANK": "Default question count offered to the host",
+    "DEFAULT_TIMER": "Seconds per question; must be one of TIMER_OPTIONS",
+    "TIMER_OPTIONS": "Timer choices offered to the host",
+    "LOCAL_TMP": "Local scratch folder"
+  },
+  "outputs": {
+    "run_date": null,
+    "template_version": null,
+    "questions_loaded": {
+      "pre": null,
+      "post": null
+    },
+    "app_dir": null,
+    "app_deployed": null,
+    "app_url": null,
+    "dashboard_id": null,
+    "dashboard_path": null,
+    "notes": []
+  }
+}

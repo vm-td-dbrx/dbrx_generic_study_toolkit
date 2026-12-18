@@ -6,7 +6,7 @@ Four independent prompts that turn a Databricks Academy course folder into a stu
 | --- | --- | --- |
 | `Prompt_1_Course_Infographic_and_Summary.md` | Reads the course and builds an icon-first infographic and a summary page. Documentation links are hyperlinks in the page (no QR codes). | `<CODE>_Course_Infographic.png`, `<CODE>_Course_Summary.html` |
 | `Prompt_2_Pre_Post_Assessments.md` | Writes 20 Pre (prerequisites) and 20 Post (course content) questions in the Wayground template (`Wayground Assessment Template.xlsx`, repo root), Excel only. | `<CODE>_Pre_Assessment.xlsx`, `<CODE>_Post_Assessment.xlsx` |
-| `Prompt_3_Quiz_App_and_Dashboard.md` | Course agnostic. Takes the two workbooks, creates the quiz schema and tables, loads the questions, generates and deploys the live quiz app, and creates a host-only dashboard (Leaderboard, Live quiz pulse). | UC tables, `<CODE>_quiz_app/`, app `<code>-quiz`, dashboard `<CODE> Quiz Results` |
+| `Prompt_3_Quiz_App_and_Dashboard.md` | Course agnostic. Inputs: the two workbooks and a parameters file (`<CODE>_quiz_parameters.json`, generated from `generic-quiz-app/quiz_parameters.template.json`). Creates the quiz schema and tables, loads the questions, generates and deploys the live quiz app, and creates a host-only dashboard (Leaderboard, Live quiz pulse). | UC tables, `<CODE>_quiz_app/`, app `<code>-quiz`, dashboard `<CODE> Quiz Results` |
 | `Prompt_4_Cleanup.md` | Course agnostic. Shows an inventory, asks for confirmation, then removes the app, dashboard, a course's rows and optionally the schema. | Nothing left behind, as confirmed |
 
 ## Folders
