@@ -13,7 +13,7 @@ Fill these in, or detect them from the course materials.
 | Parameter | Description | Default / example |
 |---|---|---|
 | `COURSE_TITLE` | Full course title, read from the agenda or first notebook | `<Course Title>` |
-| `COURSE_CODE` | Uppercase file prefix, 3 to 6 letters: initials of the significant words in the title, or the official short code | `SMMV` |
+| `COURSE_CODE` | File prefix `<TRACK>_<SHORT>`: the learning track plus a short code (initials of the significant words in the title, or the official code), uppercase letters and digits only in each part, at most 24 characters in all. Tracks: `GENAI` (generative AI), `DE` (data engineering), `DA` (data analyst), `ML` (machine learning), `SP` (Spark); other tracks can be added with a short uppercase token | `GENAI_DMAD` |
 | `COURSE_ROOT` | Workspace folder with the course notebooks | `/Workspace/Users/<user>/<course>/` |
 | `PREREQ_SOURCE` | Where the prerequisites are listed (agenda notebook or course overview) | `<COURSE_ROOT>/AGENDA` |
 | `DOCS_BASE_URL` | Official documentation site | `https://docs.databricks.com/aws/en/` |

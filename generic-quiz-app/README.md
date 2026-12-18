@@ -4,6 +4,8 @@ These files are frozen. Do not edit them for a course. Each course run copies th
 `<STUDY_PACK_DIR>/<COURSE_CODE>_quiz_app/`, replaces the `{{...}}` tokens there, and deploys
 that folder. Fix a bug only by saving a new template version and noting it here.
 
+v2.3 (2026-12-19): `COURSE_CODE` is now `<TRACK>_<SHORT>` (for example `GENAI_DMAD`): 2 to 24 uppercase letters, digits or underscores (was 2 to 10 letters or digits). Old short codes such as `DMAD` stay valid. `load_questions.py` and `quiz_params.py` share one `CODE_PATTERN`; the default app name turns underscores into hyphens. The app, tables and views are unchanged.
+
 v2.2 (2026-12-19): added `quiz_parameters.template.json` and `quiz_params.py`; Prompt 3 now starts from a generated parameters file. The app, tables and views are unchanged.
 
 v2.1 (2026-12-19): the dashboard template is simplified to two host-only pages, Leaderboard and Live quiz pulse. The Overview and My results pages, the Pre-vs-Post charts and the accuracy-vs-time chart were removed. The app, tables and views are unchanged from v2. The Wayground workbook template moved to the repo root, next to the prompts, because only Prompt 2 uses it. Used by Prompt 3 (`Prompt_3_Quiz_App_and_Dashboard.md`); the workbook template is used by Prompt 2.

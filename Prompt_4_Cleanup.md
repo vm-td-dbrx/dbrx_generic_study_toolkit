@@ -13,7 +13,7 @@ If `<COURSE_CODE>_quiz_parameters.json` (written by Prompt 3, in `<STUDY_PACK_DI
 | Parameter | Description | Default |
 |---|---|---|
 | `COURSE_CODE` | The course whose objects are removed | required |
-| `APP_NAME` | Databricks App to delete | `<course_code lowercase>-quiz` |
+| `APP_NAME` | Databricks App to delete | `<course_code lowercase, _ as ->-quiz`, e.g. `genai-dmad-quiz` |
 | `STUDY_PACK_DIR` | Folder holding `{COURSE_CODE}_quiz_app/` and the dashboard | `<COURSE_ROOT>/Study Pack/` |
 | `QUIZ_CATALOG`, `QUIZ_SCHEMA` | Where the quiz tables live | required |
 | `WAREHOUSE_ID` | SQL warehouse used for the statements | required |
@@ -31,7 +31,7 @@ Results are the participants' data: keep them unless the user says otherwise.
 ## 1. RULES
 
 1. **Inventory first, confirm second, delete third.** Run Step 1 and show the result. Ask the user to confirm the exact list. Delete nothing before an explicit yes.
-2. **Course scope.** Row deletes always filter on `course_code = '<COURSE_CODE>'` (validated as 2 to 10 uppercase letters or digits). Never delete rows of another course.
+2. **Course scope.** Row deletes always filter on `course_code = '<COURSE_CODE>'` (validated as 2 to 24 uppercase letters, digits or underscores). To clean up a whole track, list the matching course codes in the inventory and confirm each one; never use a wildcard delete. Never delete rows of another course.
 3. **The schema is shared.** `DROP_SCHEMA` is allowed only when, after this course's rows are removed, no table in the schema holds a row, and the user confirms by naming the schema. Otherwise skip it and list the other courses found.
 4. **Never touch** `generic-quiz-app/`, the prompt files, the course notebooks, `{COURSE_CODE}_course_files/` (the workbooks, parameters file, infographic and summary) or anything outside the objects listed in the inventory.
 5. **Honesty.** Report what was deleted, what failed and what was skipped. Confirm each deletion by looking again afterwards. If a call fails with `Invalid delegation claim present in Ctx`, the agent session may not do it: give the user the exact command to run themselves and mark the item **not done**.

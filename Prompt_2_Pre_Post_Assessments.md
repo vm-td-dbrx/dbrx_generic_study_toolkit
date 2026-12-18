@@ -11,7 +11,7 @@ Produces two Excel workbooks for one course, in the Wayground import format: a P
 | Parameter | Description | Default / example |
 |---|---|---|
 | `COURSE_TITLE` | Full course title | `<Course Title>` |
-| `COURSE_CODE` | Uppercase file prefix, 3 to 6 letters (use the same code as in Prompt 1) | `SMMV` |
+| `COURSE_CODE` | File prefix `<TRACK>_<SHORT>`, the same code as in Prompt 1 (tracks: `GENAI` (generative AI), `DE` (data engineering), `DA` (data analyst), `ML` (machine learning), `SP` (Spark); other tracks can be added with a short uppercase token); at most 24 uppercase letters, digits or underscores | `GENAI_DMAD` |
 | `COURSE_ROOT` | Workspace folder with the course notebooks | `/Workspace/Users/<user>/<course>/` |
 | `PREREQ_SOURCE` | Where the prerequisites are listed | `<COURSE_ROOT>/AGENDA` |
 | `DOCS_BASE_URL` | Official documentation site for the Pre-Assessment sources | `https://docs.databricks.com/aws/en/` |

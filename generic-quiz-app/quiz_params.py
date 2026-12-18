@@ -4,7 +4,7 @@ Usage in a Databricks notebook:
     import sys; sys.path.append("<REPO_ROOT>/generic-quiz-app")
     import quiz_params as qp
     p = qp.build_parameters("<REPO_ROOT>/generic-quiz-app/quiz_parameters.template.json",
-                            COURSE_CODE="SMMV", COURSE_TITLE="...", STUDY_PACK_DIR="/Workspace/.../Study Pack/",
+                            COURSE_CODE="GENAI_DMAD", COURSE_TITLE="...", STUDY_PACK_DIR="/Workspace/.../Study Pack/",
                             QUIZ_CATALOG="...", WAREHOUSE_ID="...", HOST_EMAILS="a@b.com", REPO_ROOT="/Workspace/.../dbrx_generic_study_toolkit")
     # writes <INPUT_DIR>/<COURSE_CODE>_quiz_parameters.json and returns the filled parameters
     print(qp.check_inputs(p))        # validates both workbooks with load_questions.read_bank
@@ -58,13 +58,15 @@ def build_parameters(template_path, **given):
     if missing:
         raise ValueError(f"Missing required parameters: {missing}")
     code = p["COURSE_CODE"]
-    if not re.fullmatch(r"[A-Z0-9]{2,10}", code):
-        raise ValueError("COURSE_CODE must be 2 to 10 uppercase letters or digits")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from load_questions import CODE_PATTERN
+    if not re.fullmatch(CODE_PATTERN, code):
+        raise ValueError("COURSE_CODE must be 2 to 24 uppercase letters, digits or underscores, e.g. GENAI_DMAD")
     p["STUDY_PACK_DIR"] = _dir(p["STUDY_PACK_DIR"])
     p["INPUT_DIR"] = _dir(p["INPUT_DIR"] or f'{p["STUDY_PACK_DIR"]}{code}_course_files/')
     p["PRE_WORKBOOK"] = p["PRE_WORKBOOK"] or f"{code}_Pre_Assessment.xlsx"
     p["POST_WORKBOOK"] = p["POST_WORKBOOK"] or f"{code}_Post_Assessment.xlsx"
-    p["APP_NAME"] = p["APP_NAME"] or f"{code.lower()}-quiz"
+    p["APP_NAME"] = p["APP_NAME"] or f'{code.lower().replace("_", "-")}-quiz'
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,28}[a-z0-9]", p["APP_NAME"]):
         raise ValueError("APP_NAME must be 3 to 30 lowercase letters, digits or hyphens")
     p["APP_DIR"] = _dir(p["APP_DIR"] or f'{p["STUDY_PACK_DIR"]}{code}_quiz_app/')

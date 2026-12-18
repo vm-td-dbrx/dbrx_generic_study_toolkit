@@ -25,7 +25,7 @@ Takes the Pre and Post workbooks made by Prompt 2 and a run-parameters file (gen
 
 | Parameter | Description | Default / example |
 |---|---|---|
-| `COURSE_CODE` | Uppercase code used in the workbook names and in every table row | `SMMV` |
+| `COURSE_CODE` | `<TRACK>_<SHORT>` code used in the workbook names and in every table row (same code as in Prompts 1 and 2); 2 to 24 uppercase letters, digits or underscores | `GENAI_DMAD` |
 | `COURSE_TITLE` | Course title shown in the app | `<Course Title>` |
 | `REPO_ROOT` | This Git folder | `/Workspace/Users/<user>/dbrx_generic_study_toolkit` |
 | `APP_TEMPLATE` | The quiz template folder (read only, never edited) | `<REPO_ROOT>/generic-quiz-app/` |
@@ -36,7 +36,7 @@ Takes the Pre and Post workbooks made by Prompt 2 and a run-parameters file (gen
 | `QUIZ_SCHEMA` | Schema for the quiz tables, shared by all courses | `quiz_app` |
 | `WAREHOUSE_ID` | SQL warehouse the app and the dashboard use | ID of `shared_warehouse` |
 | `HOST_EMAILS` | Comma-separated instructor emails allowed to host and to see the dashboard. Required, never blank (the app refuses host access when it is empty) | `<instructor emails>` |
-| `APP_NAME` | Databricks App name | `<course_code lowercase>-quiz` |
+| `APP_NAME` | Databricks App name | `<course_code lowercase, _ as ->-quiz`, e.g. `genai-dmad-quiz` |
 | `QUESTIONS_PER_BANK` | Default question count offered to the host | `20` |
 | `DEFAULT_TIMER` / `TIMER_OPTIONS` | Seconds per question, and the choices offered to the host | `45` / `30,45,60` |
 | `LOCAL_TMP` | Local scratch folder | `/tmp/course_out/` |

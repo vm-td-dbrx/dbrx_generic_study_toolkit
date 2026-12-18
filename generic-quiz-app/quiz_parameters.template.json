@@ -33,7 +33,7 @@
     "LOCAL_TMP": "/tmp/course_out/"
   },
   "parameter_help": {
-    "COURSE_CODE": "Uppercase code, 2 to 10 letters or digits; the prefix of the workbook names and the course_code of every table row. Required.",
+    "COURSE_CODE": "<TRACK>_<SHORT>, 2 to 24 uppercase letters, digits or underscores, e.g. GENAI_DMAD; the prefix of the workbook names and the course_code of every table row. Required.",
     "COURSE_TITLE": "Course title shown in the app. Required.",
     "STUDY_PACK_DIR": "Folder that holds the course material, the app folder and the dashboard. Required.",
     "INPUT_DIR": "Folder with the two workbooks and this file. Default: <STUDY_PACK_DIR>/<COURSE_CODE>_course_files/",
@@ -44,7 +44,7 @@
     "QUIZ_SCHEMA": "Schema shared by all courses. Default: quiz_app",
     "WAREHOUSE_ID": "SQL warehouse used by the app and the dashboard. Required.",
     "HOST_EMAILS": "Instructor emails allowed to host and to see the dashboard. Required, never empty.",
-    "APP_NAME": "Databricks App name. Default: <course_code lowercase>-quiz",
+    "APP_NAME": "Databricks App name. Default: <course_code lowercase, underscores as hyphens>-quiz, e.g. genai-dmad-quiz",
     "APP_DIR": "Generated app folder. Default: <STUDY_PACK_DIR>/<COURSE_CODE>_quiz_app/",
     "DASHBOARD_NAME": "Default: <COURSE_CODE> Quiz Results",
     "QUESTIONS_PER_BANK": "Default question count offered to the host",

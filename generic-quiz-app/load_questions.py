@@ -3,8 +3,8 @@
 Usage in a Databricks notebook:
     import sys; sys.path.append("<REPO_ROOT>/generic-quiz-app")
     from load_questions import load_bank
-    load_bank(spark, "/tmp/course_out/SMMV_Pre_Assessment.xlsx",
-              "<catalog>.quiz_app.quiz_questions", "SMMV", "pre")
+    load_bank(spark, "/tmp/course_out/GENAI_DMAD_Pre_Assessment.xlsx",
+              "<catalog>.quiz_app.quiz_questions", "GENAI_DMAD", "pre")
 
 Only the rows for that course_code and assessment are replaced, so courses and the
 pre/post banks never overwrite each other. Returns the number of rows now in the table
@@ -19,6 +19,7 @@ import openpyxl
 HEADERS = ["Question Text", "Question Type", "Option 1", "Option 2", "Option 3", "Option 4", "Option 5",
            "Correct Answer", "Time in seconds", "Image Link", "Answer explanation"]
 DIFFICULTIES = ("Easy", "Medium", "Hard")
+CODE_PATTERN = r"[A-Z0-9][A-Z0-9_]{1,23}"  # <TRACK>_<SHORT>, e.g. GENAI_DMAD; no quotes, safe in the SQL filter below
 COLUMNS = ["course_code", "assessment", "question_no", "module", "topic", "difficulty", "question_text",
            "option_1", "option_2", "option_3", "option_4", "correct_option", "explanation", "doc_url",
            "time_seconds", "source_file", "loaded_at"]
@@ -99,8 +100,8 @@ def load_bank(spark, path, table, course_code, assessment):
     """Replace the (course_code, assessment) rows of `table` with the questions in the workbook at `path`."""
     if assessment not in ("pre", "post"):
         raise ValueError("assessment must be 'pre' or 'post'")
-    if not re.fullmatch(r"[A-Z0-9]{2,10}", course_code or ""):
-        raise ValueError("course_code must be 2 to 10 uppercase letters or digits")
+    if not re.fullmatch(CODE_PATTERN, course_code or ""):
+        raise ValueError("course_code must be 2 to 24 uppercase letters, digits or underscores, e.g. GENAI_DMAD")
     from pyspark.sql import types as T
 
     schema = T.StructType([

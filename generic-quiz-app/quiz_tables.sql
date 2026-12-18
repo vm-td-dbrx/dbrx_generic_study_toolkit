@@ -6,7 +6,7 @@ CREATE SCHEMA IF NOT EXISTS `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`
   COMMENT 'Live course quiz: question banks and participant results';
 
 CREATE TABLE IF NOT EXISTS `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.quiz_questions (
-  course_code STRING NOT NULL COMMENT 'Course short code, e.g. SMMV',
+  course_code STRING NOT NULL COMMENT 'Course short code, e.g. GENAI_DMAD (track and short code)',
   assessment STRING NOT NULL COMMENT 'pre or post',
   question_no INT NOT NULL COMMENT 'Question number within the bank, from 1',
   module STRING COMMENT 'Module, or Prereq - <area> for the Pre-Assessment',

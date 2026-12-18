@@ -15,7 +15,33 @@ Four independent prompts that turn a Databricks Academy course folder into a stu
 * `generic-quiz-app/`: the template folder for Prompt 3 (see its `README.md`): app, bundle and table templates, table DDL, loader, dashboard template. Read only.
 * `archive/`: the earlier single master prompts (`Master_Prompt.md` v2.4, `Master_Prompt_v3.md` v3.2). Kept for history; the four prompts replace them.
 
-Course files go to `<COURSE_ROOT>/Study Pack/<CODE>_course_files/`, next to `<CODE>_quiz_app/` and the dashboard.
+Generated output is not kept in this repo. By default it goes to `<COURSE_ROOT>/Study Pack/<CODE>_course_files/`, next to `<CODE>_quiz_app/` and the dashboard. To keep it in Git, use the packs repo below.
+
+## Keeping course output in Git (packs repo)
+
+This repo stays generic: prompts and templates only, so a clone or pull never brings any course's files. Generated study packs go to a separate private repo, `dbrx_study_pack` (https://github.com/vm-td-dbrx/dbrx_study_pack), with one folder per course:
+
+```
+dbrx_study_pack/
+  README.md                      course index
+  <CODE>/
+    <CODE>_course_files/         Prompt 1 and 2 output + <CODE>_quiz_parameters.json (Prompt 3)
+    <CODE>_quiz_app/             Prompt 3 app folder: app.py, requirements.txt, app.yaml, databricks.yml
+```
+
+Workflow for a new course:
+1. Clone both repos as Git folders in your workspace: this toolkit (the prompts and templates) and `dbrx_study_pack` (once; pull to update).
+2. Run Prompts 1 and 2 with `STUDY_PACK_DIR` set to `<packs repo>/<CODE>/`. The outputs land in `<CODE>_course_files/`.
+3. Run Prompt 3 with the same `STUDY_PACK_DIR`. It reads the two workbooks from `<CODE>_course_files/`, generates `<CODE>_quiz_parameters.json` there (from `generic-quiz-app/quiz_parameters.template.json`) and writes the app to `<CODE>_quiz_app/`. `REPO_ROOT` is this toolkit's folder.
+4. Deploy from `<CODE>/<CODE>_quiz_app/` (`databricks bundle deploy`, then `databricks bundle run quiz_app`). The dashboard is a workspace object and is created in `STUDY_PACK_DIR`; it is not a file of the packs repo.
+5. Commit and push only the new `<CODE>/` folder, and add a row to the packs repo README.
+6. When the course is over, run Prompt 4 for cleanup. It never deletes the course files or the parameters file, so the pack stays in Git.
+
+Keep the packs repo private: the workbooks hold the answers, and the parameter and bundle files hold instructor emails and a warehouse ID.
+
+## Course codes: track plus short code
+
+`COURSE_CODE` is `<TRACK>_<SHORT>`, so a pack says which learning path it belongs to: `GENAI_DMAD`. Tracks: `GENAI` (generative AI), `DE` (data engineering), `DA` (data analyst), `ML` (machine learning), `SP` (Spark); other tracks can be added with a short uppercase token. The code is the prefix of every file, the `course_code` of every table row, the pack folder name, the dashboard name (`GENAI_DMAD Quiz Results`) and, in lowercase with hyphens, the app name (`genai-dmad-quiz`). Filter a track in SQL with `course_code LIKE 'GENAI\_%'`. Use the same code in Prompts 1 to 4.
 
 ## Who can see what
 
