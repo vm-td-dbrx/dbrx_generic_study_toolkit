@@ -22,8 +22,7 @@
       "displayName": "Live correct answer",
       "queryLines": [
         "WITH q AS (SELECT * FROM `{{QUIZ_CATALOG}}`.`{{QUIZ_SCHEMA}}`.v_quiz_live_question WHERE course_code = '{{COURSE_CODE}}') ",
-        "SELECT 'Hide' AS answer_view, 'Hidden. Set the Correct answer filter to Show to reveal it.' AS correct_answer FROM q ",
-        "UNION ALL SELECT 'Show', concat(element_at(array('A', 'B', 'C', 'D'), current_correct_option), '. ', element_at(array(current_option_1, current_option_2, current_option_3, current_option_4), current_correct_option)) FROM q"
+        "SELECT concat(element_at(array('A', 'B', 'C', 'D'), current_correct_option), '. ', element_at(array(current_option_1, current_option_2, current_option_3, current_option_4), current_correct_option)) AS correct_answer FROM q"
       ]
     },
     {
@@ -473,60 +472,6 @@
         },
         {
           "widget": {
-            "name": "lv_answer_toggle",
-            "queries": [
-              {
-                "name": "main",
-                "query": {
-                  "datasetName": "live_answer",
-                  "fields": [
-                    {
-                      "name": "answer_view",
-                      "expression": "`answer_view`"
-                    }
-                  ],
-                  "disaggregated": false
-                }
-              }
-            ],
-            "spec": {
-              "version": 2,
-              "widgetType": "filter-single-select",
-              "frame": {
-                "showTitle": true,
-                "title": "Correct answer: Show or Hide"
-              },
-              "encodings": {
-                "fields": [
-                  {
-                    "fieldName": "answer_view",
-                    "queryName": "main"
-                  }
-                ]
-              },
-              "selection": {
-                "defaultSelection": {
-                  "values": {
-                    "dataType": "STRING",
-                    "values": [
-                      {
-                        "value": "Hide"
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 14,
-            "width": 3,
-            "height": 2
-          }
-        },
-        {
-          "widget": {
             "name": "lv_answer",
             "queries": [
               {
@@ -547,7 +492,7 @@
               "version": 2,
               "widgetType": "table",
               "frame": {
-                "title": "Correct answer",
+                "title": "Correct answer (always shown for the question on screen)",
                 "showTitle": true
               },
               "encodings": {
@@ -564,9 +509,9 @@
             }
           },
           "position": {
-            "x": 3,
+            "x": 0,
             "y": 14,
-            "width": 9,
+            "width": 12,
             "height": 3
           }
         }

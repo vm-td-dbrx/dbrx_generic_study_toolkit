@@ -2,7 +2,7 @@
 
 Produces two Excel workbooks for one course, in the Wayground import format: a Pre-Assessment that tests the prerequisites and a Post-Assessment that tests the course content. This prompt is independent. It reads the course itself and only writes Excel files. Loading the questions into tables and running a live quiz is Prompt 3.
 
-> Study pack prompts: **1** infographic and summary | **2** Pre and Post question workbooks (this file) | **3** quiz schema, app and dashboard | **4** cleanup.
+> Study pack prompts: **1** infographic and summary | **2** Pre and Post question workbooks (this file) | **3** quiz schema, questions and app folder | **4** cleanup.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Produces two files for one course: an icon-first infographic (PNG) and a standalone summary HTML page with that infographic at the top. This prompt is independent. It reads the course materials itself and needs nothing from Prompts 2, 3 or 4.
 
-> Study pack prompts: **1** infographic and summary (this file) | **2** Pre and Post question workbooks | **3** quiz schema, app and dashboard | **4** cleanup.
+> Study pack prompts: **1** infographic and summary (this file) | **2** Pre and Post question workbooks | **3** quiz schema, questions and app folder | **4** cleanup.
 
 ---
 

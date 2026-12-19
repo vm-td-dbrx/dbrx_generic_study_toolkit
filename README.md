@@ -6,7 +6,7 @@ Four independent prompts that turn a Databricks Academy course folder into a stu
 | --- | --- | --- |
 | `Prompt_1_Course_Infographic_and_Summary.md` | Reads the course and builds an icon-first infographic and a summary page. Documentation links are hyperlinks in the page (no QR codes). | `<CODE>_Course_Infographic.png`, `<CODE>_Course_Summary.html` |
 | `Prompt_2_Pre_Post_Assessments.md` | Writes 20 Pre (prerequisites) and 20 Post (course content) questions in the Wayground template (`Wayground Assessment Template.xlsx`, repo root), Excel only. | `<CODE>_Pre_Assessment.xlsx`, `<CODE>_Post_Assessment.xlsx` |
-| `Prompt_3_Quiz_App_and_Dashboard.md` | Course agnostic. Inputs: the two workbooks and a parameters file (`<CODE>_quiz_parameters.json`, generated from `generic-quiz-app/quiz_parameters.template.json`). Creates the quiz schema and tables, loads the questions, generates and deploys the live quiz app, and creates a host-only dashboard (Leaderboard, Live quiz pulse). | UC tables, `<CODE>_quiz_app/`, app `<code>-quiz`, dashboard `<CODE> Quiz Results` |
+| `Prompt_3_Quiz_Schema_and_App_Folder.md` | Course agnostic. Inputs: the two workbooks and a parameters file (`<CODE>_quiz_parameters.json`, generated from `generic-quiz-app/quiz_parameters.template.json`). Creates the quiz schema and tables, loads the questions, and generates the quiz app folder. It does not run or deploy the app and does not create a dashboard. | UC tables with the questions, `<CODE>_quiz_app/` |
 | `Prompt_4_Cleanup.md` | Course agnostic. Shows an inventory, asks for confirmation, then removes the app, dashboard, a course's rows and optionally the schema. | Nothing left behind, as confirmed |
 
 ## Folders
@@ -15,7 +15,7 @@ Four independent prompts that turn a Databricks Academy course folder into a stu
 * `generic-quiz-app/`: the template folder for Prompt 3 (see its `README.md`): app, bundle and table templates, table DDL, loader, dashboard template. Read only.
 * `archive/`: the earlier single master prompts (`Master_Prompt.md` v2.4, `Master_Prompt_v3.md` v3.2). Kept for history; the four prompts replace them.
 
-Generated output is not kept in this repo. By default it goes to `<COURSE_ROOT>/Study Pack/<CODE>_course_files/`, next to `<CODE>_quiz_app/` and the dashboard. To keep it in Git, use the packs repo below.
+Generated output is not kept in this repo. By default it goes to `<COURSE_ROOT>/Study Pack/<CODE>_course_files/`, next to `<CODE>_quiz_app/`. To keep it in Git, use the packs repo below.
 
 ## Keeping course output in Git (packs repo)
 
@@ -32,8 +32,8 @@ dbrx_study_pack/
 Workflow for a new course:
 1. Clone both repos as Git folders in your workspace: this toolkit (the prompts and templates) and `dbrx_study_pack` (once; pull to update).
 2. Run Prompts 1 and 2 with `STUDY_PACK_DIR` set to `<packs repo>/<CODE>/`. The outputs land in `<CODE>_course_files/`.
-3. Run Prompt 3 with the same `STUDY_PACK_DIR`. It reads the two workbooks from `<CODE>_course_files/`, generates `<CODE>_quiz_parameters.json` there (from `generic-quiz-app/quiz_parameters.template.json`) and writes the app to `<CODE>_quiz_app/`. `REPO_ROOT` is this toolkit's folder.
-4. Deploy from `<CODE>/<CODE>_quiz_app/` (`databricks bundle deploy`, then `databricks bundle run quiz_app`). The dashboard is a workspace object and is created in `STUDY_PACK_DIR`; it is not a file of the packs repo.
+3. Run Prompt 3 with the same `STUDY_PACK_DIR`. It reads the two workbooks from `<CODE>_course_files/`, generates `<CODE>_quiz_parameters.json` there (from `generic-quiz-app/quiz_parameters.template.json`) creates the quiz schema and tables, loads the questions, and generates the app folder `<CODE>_quiz_app/`. It does not run or deploy the app. `REPO_ROOT` is this toolkit's folder.
+4. Deploy yourself when you are ready, from `<CODE>/<CODE>_quiz_app/`: `databricks bundle validate`, `databricks bundle deploy`, `databricks bundle run quiz_app`, then grant the app's service principal access to the quiz schema. Prompt 3 lists these steps in its final report. A dashboard is not created; the dashboard template stays in `generic-quiz-app/` for a later step.
 5. Commit and push only the new `<CODE>/` folder, and add a row to the packs repo README.
 6. When the course is over, run Prompt 4 for cleanup. It never deletes the course files or the parameters file, so the pack stays in Git.
 
@@ -45,8 +45,8 @@ Keep the packs repo private: the workbooks hold the answers, and the parameter a
 
 ## Who can see what
 
-Participants use only the app page `/`. The host page, the host API and the dashboard are for the emails in `HOST_EMAILS` only. Participants get no results page.
+Participants use only the app page `/`. The host page and the host API are for the emails in `HOST_EMAILS` only, enforced by the app once you deploy it. Participants get no results page.
 
 ## Known limit
 
-Creating a Databricks App can be refused for an agent session (`Invalid delegation claim present in Ctx`). Prompt 3 then hands you the `databricks bundle` commands to run yourself.
+Prompt 3 does not deploy the app. If you ask an agent session to deploy it, creating a Databricks App can be refused (`Invalid delegation claim present in Ctx`); run the `databricks bundle` commands yourself.

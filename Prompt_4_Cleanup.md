@@ -1,8 +1,8 @@
 # PROMPT 4: Cleanup of the Quiz App, Dashboard and Schema (course agnostic)
 
-Removes what Prompt 3 created for a course, and optionally the shared schema. Nothing happens until the user has seen the inventory and confirmed it.
+Removes what was created for a course: the quiz rows and optionally the shared schema from Prompt 3, plus the app and dashboard if you deployed or created them later. Prompt 3 itself neither deploys an app nor creates a dashboard, so "not found" is a normal answer for those two. Nothing happens until the user has seen the inventory and confirmed it.
 
-> Study pack prompts: **1** infographic and summary | **2** Pre and Post question workbooks | **3** quiz schema, app and dashboard | **4** cleanup (this file).
+> Study pack prompts: **1** infographic and summary | **2** Pre and Post question workbooks | **3** quiz schema, questions and app folder | **4** cleanup (this file).
 
 ---
 
